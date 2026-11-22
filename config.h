@@ -22,7 +22,10 @@ class cSeduConfig : public cSeduService
    public:
 
       cSeduConfig();
+      cSeduConfig(const cSeduConfig& other);
       ~cSeduConfig();
+
+      cSeduConfig& operator=(const cSeduConfig& other);
 
       void setTvIp(const char* p)           { free(tvIp); tvIp = strdup(p); }
 
@@ -66,15 +69,6 @@ class cSeduConfig : public cSeduService
       // functions
 
       cLed* createLeds(cLedConfs* conf);
-      void copyLeds(cSeduConfig* c)
-      {
-         ledCount = c->ledCount;
-         leds = new cLed[ledCount];
-         memset(leds, 0, ledCount*sizeof(cLed));
-
-         for (int i = 0; i < ledCount; i++)
-            leds[i] = c->leds[i];
-      }
 };
 
 //***************************************************************************

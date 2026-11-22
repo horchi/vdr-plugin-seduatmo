@@ -7,8 +7,8 @@
  *
  */
 
-#define _VERSION      "0.0.11"
-#define VERSION_DATE  "21.11.2022"
+#define _VERSION      "0.0.12"
+#define VERSION_DATE  "22.11.2026"
 
 #ifdef GIT_REV
 #  define VERSION _VERSION "-GIT" GIT_REV
@@ -18,6 +18,9 @@
 
 /*
  * ------------------------------------
+
+2026-11-22: Version 0.0.12
+  - change: Compiler porting and minor memory fix
 
 2022-11-21: Version 0.0.11
   - added: Added support for softhdodroid

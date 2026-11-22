@@ -444,7 +444,6 @@ const char** cPluginSeduatmo::SVDRPHelpPages(void)
 cSeduSetup::cSeduSetup()
 {
    data = cfg;
-   data.copyLeds(&cfg);
 
    // sedu mode
 
@@ -522,7 +521,6 @@ void cSeduSetup::Store()
    strcpy(data.seduRGBOrder, seduRGBOrders[rgbOrderIndex]);
 
    cfg = data;
-   cfg.copyLeds(&data);
 
    SetupStore("LogLevel", data.loglevel);
    SetupStore("ShowMainmenu", data.showMainmenu);

@@ -195,7 +195,7 @@ int cSeduThread::grabImage()
       int softHdGrabService = (softHdPlugin && softHdPlugin->Service(ATMO1_GRAB_SERVICE, 0));
 
       if (!softHdGrabService)
-         return error("Can't find grab service neither at softhddevice nor at softhdcuvid "
+         return error("Can't find grab service at any softhd* output plugin "
                       "- aborting grab, retrying in 10 seconds!");
    }
 
@@ -371,7 +371,7 @@ int cSeduThread::putData(ViewMode mode)
 
    // loop over all LEDs
 
-   for (int led = 0; led < cfg.ledCount; led++)
+   for (int led = 0; led < (int)cfg.ledCount; led++)
    {
       Pixel pixel = {0,0,0,0};
       Pixel* p = &pixel;
@@ -423,7 +423,7 @@ int cSeduThread::getPixel(int ledIdx, Pixel* pixel)
 
    // some checks ...
 
-   if (ledIdx >= cfg.ledCount)
+   if (ledIdx < 0 || (size_t)ledIdx >= cfg.ledCount)
    {
       tell(0, "Invalid led index %d, ignoring", ledIdx);
       return 0;
