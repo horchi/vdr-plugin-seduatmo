@@ -18,6 +18,14 @@ Make shure that vdr user has sufficiant priveleges to Access the USB serial port
 e.g. to ensure use an udev.rule like this:
 KERNEL=="ttyUSB?", OWNER="vdr", ATTRS{product}=="SEDU Board USB", SYMLINK+="ttySEDU"
 
+Command line options:
+
+-d,           --autodetect        try autodetect of tty device (need root rights)
+-t <ip|name>, --tv <ip|name>      auto poweroff by TV state
+-p <plugin>,  --plugin <plugin>   output plugin to grab the image from, e.g. -p vaapivideo
+                                  default: autodetect in the order softhddevice, softhdcuvid,
+                                  softhdvaapi, softhddrm, softhdodroid, vaapivideo
+
 Adjust the seduconf.pl cofig script to generate a suiteable seduatmo.conf according to your configuration and place it in plugin cond dir.
 
 Blacklevel = 5         -> brightness for blacklevel

@@ -34,6 +34,7 @@ cSeduConfig::cSeduConfig(const cSeduConfig& other)
 cSeduConfig::~cSeduConfig()
 {
    free(tvIp);
+   free(grabPlugin);
    delete[] leds;
 }
 
@@ -69,6 +70,9 @@ cSeduConfig& cSeduConfig::operator=(const cSeduConfig& other)
 
    free(tvIp);
    tvIp = other.tvIp ? strdup(other.tvIp) : nullptr;
+
+   free(grabPlugin);
+   grabPlugin = other.grabPlugin ? strdup(other.grabPlugin) : nullptr;
 
    loglevel = other.loglevel;
 

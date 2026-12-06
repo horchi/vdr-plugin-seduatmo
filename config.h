@@ -28,6 +28,7 @@ class cSeduConfig : public cSeduService
       cSeduConfig& operator=(const cSeduConfig& other);
 
       void setTvIp(const char* p)           { free(tvIp); tvIp = strdup(p); }
+      void setGrabPlugin(const char* p)     { free(grabPlugin); grabPlugin = strdup(p); }
 
       // geometry
 
@@ -61,6 +62,7 @@ class cSeduConfig : public cSeduService
       Cinebars detectCineBars {cbBoth};
 
       char* tvIp {};
+      char* grabPlugin {};
       int loglevel {0};
 
       cLed* leds {};

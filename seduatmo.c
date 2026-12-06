@@ -17,7 +17,7 @@
 
 //***************************************************************************
 
-static const char *DESCRIPTION   = "sedu ambi light control with data from softhddevice";
+static const char *DESCRIPTION   = "sedu ambi light control with data from softhd* or vaapivideo";
 static const char *MAINMENUENTRY = "Seduatmo";
 
 //***************************************************************************
@@ -201,6 +201,7 @@ const char* cPluginSeduatmo::CommandLineHelp()
    return
       "   -d,              --autodetect           try autodetect of tty device (need root rights)\n"
       "   -t <ip|name>,    --tv <ip|name>         auto poweroff by TV state\n"
+      "   -p <plugin>,     --plugin <plugin>      output plugin to grab from (default: autodetect)\n"
       ;
 }
 
@@ -212,17 +213,19 @@ bool cPluginSeduatmo::ProcessArgs(int argc, char* argv[])
    {
       { "autodetect",          no_argument, 0, 'd' },
       { "tv",            required_argument, 0, 't' },
+      { "plugin",        required_argument, 0, 'p' },
       { 0, 0, 0, 0 }
    };
 
    // check the arguments
 
-   while ((c = getopt_long(argc, argv, "dt:", long_options, 0)) != -1)
+   while ((c = getopt_long(argc, argv, "dt:p:", long_options, 0)) != -1)
    {
       switch (c)
       {
          case 'd': autodetectDevice = yes;  break;
          case 't': cfg.setTvIp(optarg);     break;
+         case 'p': cfg.setGrabPlugin(optarg); break;
          default:  tell(0, "Ignoring unknown argument '%c' '%s'", c, optarg);
       }
    }

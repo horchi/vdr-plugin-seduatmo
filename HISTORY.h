@@ -22,6 +22,8 @@
 2026-11-22: Version 0.0.12
   - change: Compiler porting and minor memory fix
   - bugfix: Set baud rate via cfsetispeed/cfsetospeed (glibc >= 2.42)
+  - added: Support for vaapivideo plugin
+  - added: Option -p to configure the grab plugin
 
 2022-11-21: Version 0.0.11
   - added: Added support for softhdodroid

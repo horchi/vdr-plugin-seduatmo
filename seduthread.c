@@ -178,25 +178,37 @@ int cSeduThread::grabImage()
 
    if (!softHdPlugin)
    {
-      softHdPlugin = cPluginManager::GetPlugin("softhddevice");
+      static const char* plugins[] =
+      {
+         "softhddevice",
+         "softhdcuvid",
+         "softhdvaapi",
+         "softhddrm",
+         "softhdodroid",
+         "vaapivideo",
+         nullptr
+      };
 
-      if (!softHdPlugin)
-         softHdPlugin = cPluginManager::GetPlugin("softhdcuvid");
+      if (!isEmpty(cfg.grabPlugin))
+      {
+         softHdPlugin = cPluginManager::GetPlugin(cfg.grabPlugin);
+      }
+      else
+      {
+         for (int i = 0; plugins[i] && !softHdPlugin; i++)
+            softHdPlugin = cPluginManager::GetPlugin(plugins[i]);
+      }
 
-      if (!softHdPlugin)
-         softHdPlugin = cPluginManager::GetPlugin("softhdvaapi");
+      if (!softHdPlugin || !softHdPlugin->Service(ATMO1_GRAB_SERVICE, 0))
+      {
+         softHdPlugin = nullptr;
 
-      if (!softHdPlugin)
-         softHdPlugin = cPluginManager::GetPlugin("softhddrm");
+         return error("Can't find grab service at %s output plugin "
+                      "- aborting grab, retrying in 10 seconds!",
+                      !isEmpty(cfg.grabPlugin) ? cfg.grabPlugin : "any softhd*/vaapivideo");
+      }
 
-      if (!softHdPlugin)
-         softHdPlugin = cPluginManager::GetPlugin("softhdodroid");
-
-      int softHdGrabService = (softHdPlugin && softHdPlugin->Service(ATMO1_GRAB_SERVICE, 0));
-
-      if (!softHdGrabService)
-         return error("Can't find grab service at any softhd* output plugin "
-                      "- aborting grab, retrying in 10 seconds!");
+      tell(0, "Using grab service of plugin '%s'", softHdPlugin->Name());
    }
 
    SoftHDDevice_AtmoGrabService_v1_1_t req;
