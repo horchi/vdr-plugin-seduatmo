@@ -748,17 +748,22 @@ int cSeduLine::open(int tryAutoDetect)
    tcgetattr(fd, &oldtio);
    bzero(&newtio, sizeof(newtio));
 
-   /* BAUDRATE: Set bps rate. You could also use cfsetispeed and cfsetospeed.
+   /* BAUDRATE: Set bps rate with cfsetispeed and cfsetospeed (don't or the
+                B* constant into c_cflag, since glibc 2.42 B* are plain
+                numeric values and no longer CBAUD bits)
       CRTSCTS : output hardware flow control (only used if the cable has
                 all necessary lines. See sect. 7 of Serial-HOWTO)
       CS8     : 8n1 (8bit,no parity,1 stopbit)
       CLOCAL  : local connection, no modem control
       CREAD   : enable receiving characters  */
 
-   newtio.c_cflag = B500000 | CS8 | CLOCAL | CREAD;
+   newtio.c_cflag = CS8 | CLOCAL | CREAD;
    newtio.c_iflag = IGNPAR;
    newtio.c_oflag = 0;
    newtio.c_lflag = 0;
+
+   cfsetispeed(&newtio, B500000);
+   cfsetospeed(&newtio, B500000);
 
    if (tcsetattr(fd, TCSANOW, &newtio) != 0)
       tell(0, "tcsetattr failed!");
